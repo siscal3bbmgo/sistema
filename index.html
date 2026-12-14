@@ -52,6 +52,32 @@
     .list-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .search-input { min-width: 240px; padding: 8px 11px; font-size: 0.88rem; }
 
+    .radio-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .radio-option input[type="radio"] {
+      width: auto;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
     .form-grid { display: grid; grid-template-columns: repeat(8, minmax(90px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .field { display: flex; flex-direction: column; gap: 5px; grid-column: span 2; }
     .field.span-1 { grid-column: span 1; }
@@ -60,6 +86,27 @@
     .field.span-4 { grid-column: span 4; }
     .field.span-5 { grid-column: span 5; }
     .field.span-6 { grid-column: span 6; }
+
+    .input-with-btn { display: flex; align-items: stretch; gap: 6px; }
+    .input-with-btn input { flex: 1; min-width: 0; }
+    .btn-lupa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      min-width: 38px;
+      background: var(--panel-2);
+      color: #fecaca;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn-lupa:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #fff;
+    }
 
     @media (max-width: 1120px) {
       .form-grid { grid-template-columns: repeat(4, minmax(120px, 1fr)); }
@@ -89,8 +136,11 @@
     }
 
     .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .cart-footer-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
     .btn:hover { background: var(--primary-hover); }
+    .btn-include { background: #FFCC33; color: #1a1205; }
+    .btn-include:hover { background: #f2be1d; }
     .btn-success { background: var(--success); }
     .btn-success:hover { background: #15803d; }
     .btn-danger { background: #991b1b; padding: 5px 9px; font-size: 0.78rem; }
@@ -109,10 +159,55 @@
     tr.clickable-row { cursor: pointer; }
     tr:hover td { background: var(--primary-soft); }
 
-    /* Modal de Edição */
+    /* Colunas ocultas por largura zero e colunas expandidas */
+    th.col-hidden-width, td.col-hidden-width {
+      width: 0 !important;
+      min-width: 0 !important;
+      max-width: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      border-left: none !important;
+      border-right: none !important;
+      overflow: hidden !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      color: transparent !important;
+    }
+
+    th.col-expand-produtos, td.col-expand-produtos {
+      min-width: 340px;
+      white-space: normal;
+    }
+    th.col-expand-entradas, td.col-expand-entradas {
+      min-width: 320px;
+      white-space: normal;
+    }
+    th.col-expand-patrimonio, td.col-expand-patrimonio {
+      min-width: 360px;
+      white-space: normal;
+    }
+    th.col-expand-usuarios, td.col-expand-usuarios {
+      min-width: 240px;
+      white-space: normal;
+    }
+    th.col-expand-fornecedores, td.col-expand-fornecedores {
+      min-width: 320px;
+      white-space: normal;
+    }
+
+    /* Tela de alteração de senha para não-ADMIN */
+    .pwd-card { max-width: 520px; margin: 12px auto; }
+    .pwd-question { font-size: 1.05rem; color: #fecaca; font-weight: 600; margin-bottom: 16px; }
+    .pwd-grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+
+    /* Modal de Edição e Modal de Busca de Produto */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65); }
+    .picker-card { max-width: 680px; max-height: 82vh; display: flex; flex-direction: column; }
+    .picker-list-wrap { flex: 1; overflow-y: auto; margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; }
+    .picker-row { cursor: pointer; }
+    .picker-row:hover td { background: var(--primary-soft); color: #fff; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .modal-head h2 { font-size: 1.1rem; color: #fecaca; }
 
@@ -176,6 +271,34 @@
     <main id="contentArea"></main>
   </div>
 
+  <!-- MODAL DE BUSCA DE PRODUTO POR NOME -->
+  <div id="productPickerModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card picker-card">
+      <div class="modal-head">
+        <h2>Buscar Produto</h2>
+        <button type="button" id="btnClosePickerModal" class="btn btn-ghost" style="padding:6px 10px;font-size:0.82rem;">Fechar</button>
+      </div>
+      <div class="field" style="grid-column: span 8;">
+        <label for="pickerSearchInput">Digite o nome do produto</label>
+        <input id="pickerSearchInput" type="search" placeholder="Ex.: CAFÉ, ÁLCOOL, LUVA..." autocomplete="off" />
+      </div>
+      <div class="picker-list-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CÓD. BARRAS</th>
+              <th>DESCRIÇÃO</th>
+              <th>ESTOQUE</th>
+            </tr>
+          </thead>
+          <tbody id="pickerTbody">
+            <tr><td colspan="3" style="color:var(--muted);">Carregando produtos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE EDIÇÃO -->
   <div id="editModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
@@ -197,6 +320,7 @@
 
   <script>
     const DEFAULT_API_URL = "https://siscal-api.vistorias-bombeiros.workers.dev";
+    const FETCH_LIMIT = 10000;
 
     const CONSERVACAO_OPTIONS = ["BOA", "REGULAR", "BAIXADO", "INSERVÍVEL", "SUCATA"];
     const SITUACAO_OPTIONS = ["DISPONÍVEL", "EMPREGADO", "CAUTELADO", "BAIXADO", "DESCARREGADO"];
@@ -241,12 +365,96 @@
       tab: "dashboard"
     };
 
+    function isAdminUser() {
+      return String(state.user?.TIPO_USUARIO || "").trim().toUpperCase() === "ADMIN";
+    }
+
     function getTodayISO() {
       const now = new Date();
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
+    }
+
+    function formatDateBR(val) {
+      if (val === null || val === undefined || val === "") return "";
+      const str = String(val).trim();
+
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+      }
+
+      const brMatch = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (brMatch) {
+        return str;
+      }
+
+      return str;
+    }
+
+    function parseDateToLocalMidnight(val) {
+      if (val === null || val === undefined || val === "") return null;
+      const str = String(val).trim();
+
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        const y = Number(isoMatch[1]);
+        const m = Number(isoMatch[2]) - 1;
+        const d = Number(isoMatch[3]);
+        const dt = new Date(y, m, d);
+        if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) {
+          return dt;
+        }
+        return null;
+      }
+
+      const brMatch = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (brMatch) {
+        const d = Number(brMatch[1]);
+        const m = Number(brMatch[2]) - 1;
+        const y = Number(brMatch[3]);
+        const dt = new Date(y, m, d);
+        if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) {
+          return dt;
+        }
+        return null;
+      }
+
+      return null;
+    }
+
+    function matchesValidadeFilter(row, filterMode) {
+      if (!filterMode || filterMode === "todos") return true;
+
+      const valDate = parseDateToLocalMidnight(row.VALIDADE);
+      if (!valDate) return false;
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const diffDays = Math.round((valDate.getTime() - today.getTime()) / msPerDay);
+
+      if (filterMode === "30") {
+        return diffDays < 30;
+      }
+      if (filterMode === "60") {
+        return diffDays < 60;
+      }
+      if (filterMode === "vencidos") {
+        return valDate.getTime() < today.getTime();
+      }
+      return true;
+    }
+
+    function isDateColumn(colName, schemaFields) {
+      const upper = String(colName || "").toUpperCase();
+      if (upper.includes("DATA") || upper === "VALIDADE" || upper === "DEVOLUCAO") {
+        return true;
+      }
+      const field = (schemaFields || []).find((f) => f.name === colName);
+      return field?.type === "date";
     }
 
     function getLoggedUserName() {
@@ -261,6 +469,12 @@
       produtos: {
         title: "Cadastro de Produtos de Consumo",
         pk: "ID_CPROD",
+        narrowCols: ["ID_CPROD"],
+        expandCol: "DESCRICAO_PRODUTO",
+        printable: true,
+        printTitle: "SISCAL — Relatório de Produtos (CAD_PRODUTO)",
+        printDocTitle: "Relatório de Produtos — SISCAL",
+        printExcludeCols: ["ID_CPROD"],
         rowEditable: true,
         uniqueCodigoBarras: true,
         defaults: {
@@ -305,16 +519,22 @@
       entradas: {
         title: "Entradas de Material (ENTRADAS)",
         pk: "ID_ENT",
+        narrowCols: ["ID_ENT"],
+        expandCol: "FORNECEDOR",
         lookupProductByBarcode: true,
+        durabilidadeRule: true,
         fields: [
           { name: "NOTA_FISCAL", label: "Nota Fiscal", type: "text", span: 1 },
-          { name: "FORNECEDOR", label: "Fornecedor", type: "text", span: 5 },
-          { name: "DATA_ENT", label: "Data Entrada", type: "date", span: 1 },
+          {
+            name: "FORNECEDOR", label: "Fornecedor", type: "select", span: 5,
+            dynamicOptionsSource: "fornecedores", optionField: "RAZAO_SOCIAL"
+          },
+          { name: "DATA_ENT", label: "Data Entrada", type: "date", span: 1, defaultValue: () => getTodayISO() },
           { name: "CODIGO_DE_BARRAS", label: "Código de Barras", type: "text", required: true, digitsOnly: true, span: 1 },
           { name: "DESCRICAO", label: "Descrição", type: "text", readonly: true, span: 4 },
           { name: "QUANTIDADE", label: "Quantidade", type: "number", required: true, span: 1 },
           { name: "VALIDADE", label: "Validade", type: "date", span: 1 },
-          { name: "RESPONSAVEL", label: "Responsável", type: "text", span: 2 }
+          { name: "RESPONSAVEL", label: "Responsável", type: "text", span: 2, defaultValue: () => getLoggedUserName() }
         ]
       },
       saidas: {
@@ -322,12 +542,13 @@
         pk: "ID_SAIDA",
         hiddenCols: ["ID_SAIDA"],
         lookupProductByBarcode: true,
+        productPickerBtn: true,
         cartMode: true,
         fields: [
-          { name: "DATA_SAIDA", label: "Data Saída", type: "date", required: true, span: 2, defaultValue: () => getTodayISO() },
+          { name: "DATA_SAIDA", label: "Data Saída", type: "date", required: true, span: 1, defaultValue: () => getTodayISO() },
           { name: "CODIGO_DE_BARRAS", label: "Código de Barras", type: "text", required: true, digitsOnly: true, span: 2 },
-          { name: "DESCRICAO", label: "Descrição", type: "text", required: true, readonly: true, span: 2 },
-          { name: "QUANTIDADE", label: "Quantidade", type: "number", required: true, min: 1, span: 2 },
+          { name: "DESCRICAO", label: "Descrição", type: "text", required: true, readonly: true, span: 4 },
+          { name: "QUANTIDADE", label: "Quantidade", type: "number", required: true, min: 1, span: 1 },
           {
             name: "TIPO_SAIDA", label: "Tipo Saída", type: "select", required: true, span: 2,
             options: [
@@ -378,18 +599,23 @@
       validade: {
         title: "Controle de Validade (CONT_VALIDADE)",
         pk: "ID_CVENC",
-        fields: [
-          { name: "CODIGO_DE_BARRAS", label: "Código de Barras", type: "text", span: 2 },
-          { name: "DESCRICAO", label: "Descrição", type: "text", span: 2 },
-          { name: "QUANTIDADE", label: "Quantidade", type: "number", span: 2 },
-          { name: "LOTE", label: "Lote", type: "text", span: 2 },
-          { name: "VALIDADE", label: "Validade", type: "date", span: 2 },
-          { name: "STATUS_VAL", label: "Status Validade", type: "text", span: 2 }
-        ]
+        readOnlyList: true,
+        validadeRadioFilter: true,
+        printable: true,
+        printTitle: "SISCAL — Relatório de Validade (CONT_VALIDADE)",
+        printDocTitle: "Relatório de Validade — SISCAL",
+        printExcludeCols: ["ID_CVENC"],
+        fields: []
       },
       patrimonio: {
         title: "Patrimônio (CAD_PATRIMONIO)",
         pk: "ID_PATR",
+        narrowCols: ["ID_PATR"],
+        expandCol: "ESPECIFICACAO_MATERIAL",
+        printable: true,
+        printTitle: "SISCAL — Relatório de Patrimônio (CAD_PATRIMONIO)",
+        printDocTitle: "Relatório de Patrimônio — SISCAL",
+        printExcludeCols: ["ID_PATR"],
         rowEditable: true,
         uniqueRegistro: true,
         fields: [
@@ -412,19 +638,36 @@
       fornecedores: {
         title: "Fornecedores (FORNECEDORES)",
         pk: "ID_FORNEC",
+        narrowCols: ["ID_FORNEC"],
+        expandCol: "OBSERVACOES",
         fields: [
           { name: "RAZAO_SOCIAL", label: "Razão Social", type: "text", required: true, span: 2 },
           { name: "CNPJ_CPF", label: "CNPJ / CPF", type: "text", span: 2 },
           { name: "TELEFONE", label: "Telefone", type: "text", span: 2 },
           { name: "EMAIL", label: "E-mail", type: "text", span: 2 },
-          { name: "ENDERECO", label: "Endereço", type: "text", span: 2 }
+          { name: "ENDERECO", label: "Endereço", type: "text", span: 2 },
+          { name: "OBSERVACOES", label: "Observações", type: "text", span: 2 }
         ]
       },
       usuarios: {
         title: "Usuários (USUARIOS)",
         pk: "ID_USER",
+        narrowCols: ["ID_USER"],
+        expandCol: "NOME_DE_GUERRA",
+        rowEditable: true,
         maskedCols: ["SENHA_USUARIO"],
         fields: [
+          { name: "RG", label: "RG", type: "number", required: true, span: 1 },
+          { name: "NOME_COMPLETO", label: "Nome Completo", type: "text", required: true, span: 3 },
+          { name: "NOME_DE_GUERRA", label: "Nome de Guerra", type: "text", required: true, span: 2 },
+          {
+            name: "TIPO_USUARIO", label: "Tipo (ADMIN / OPERADOR)", type: "select", required: true, span: 2,
+            options: ["ADMIN", "OPERADOR"]
+          },
+          { name: "SENHA_USUARIO", label: "Senha", type: "password", required: true, span: 2 },
+          { name: "CONFIRMAR_SENHA", label: "Confirmar Senha", type: "password", required: true, excludeFromPayload: true, span: 2 }
+        ],
+        editFields: [
           { name: "RG", label: "RG", type: "number", required: true, span: 1 },
           { name: "NOME_COMPLETO", label: "Nome Completo", type: "text", required: true, span: 3 },
           { name: "NOME_DE_GUERRA", label: "Nome de Guerra", type: "text", required: true, span: 2 },
@@ -442,6 +685,13 @@
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
+    }
+
+    function normalizeDurabilidade(val) {
+      const norm = normalizeText(val).trim();
+      if (norm === "perecivel") return "PERECIVEL";
+      if (norm === "nao perecivel") return "NAO_PERECIVEL";
+      return "";
     }
 
     function notify(msg, type = "ok") {
@@ -470,6 +720,173 @@
         throw new Error(data.message || `Erro HTTP ${res.status}`);
       }
       return data;
+    }
+
+    async function updateRecordById(tab, rowId, payload) {
+      const endpoint = `/api/${tab}/${encodeURIComponent(rowId)}`;
+      try {
+        return await api(endpoint, {
+          method: "PUT",
+          body: JSON.stringify(payload)
+        });
+      } catch (putErr) {
+        if (/405|Method Not Allowed/i.test(putErr.message)) {
+          return await api(endpoint, {
+            method: "PATCH",
+            body: JSON.stringify(payload)
+          });
+        }
+        throw putErr;
+      }
+    }
+
+    async function fetchAllTabRows(tab, pkName) {
+      const all = [];
+      const seenKeys = new Set();
+      let offset = 0;
+      const maxPages = 50;
+
+      for (let page = 0; page < maxPages; page++) {
+        const res = await api(`/api/${tab}?limit=${FETCH_LIMIT}&offset=${offset}`);
+        const batch = Array.isArray(res.data) ? res.data : [];
+        if (!batch.length) break;
+
+        let addedInBatch = 0;
+        for (const item of batch) {
+          const key = pkName && item[pkName] !== undefined && item[pkName] !== null
+            ? String(item[pkName])
+            : JSON.stringify(item);
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            all.push(item);
+            addedInBatch++;
+          }
+        }
+
+        if (addedInBatch === 0) break;
+        if (typeof res.total === "number" && all.length >= res.total) break;
+        if (batch.length < FETCH_LIMIT) {
+          if (batch.length === 500 && offset === 0) {
+            offset += batch.length;
+            continue;
+          }
+          break;
+        }
+        offset += batch.length;
+      }
+
+      return all;
+    }
+
+    async function loadFornecedoresSorted() {
+      const fornecedoresRows = await fetchAllTabRows("fornecedores", "ID_FORNEC");
+      const uniqueNames = Array.from(
+        new Set(
+          fornecedoresRows
+            .map((r) => String(r.RAZAO_SOCIAL ?? "").trim())
+            .filter(Boolean)
+        )
+      );
+      return uniqueNames.sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" }));
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function printListPdf({ cfg, filteredRows, allRows, filterText, cols, schemaFields, validadeFilter }) {
+      const excludeSet = new Set(cfg.printExcludeCols || []);
+      const visibleCols = cols.filter((c) => !excludeSet.has(c));
+      const nowStr = `${formatDateBR(getTodayISO())} ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+
+      const filterParts = [];
+      if (cfg.validadeRadioFilter) {
+        const labels = {
+          todos: "Todos",
+          "30": "A vencer em 30 dias",
+          "60": "A vencer em 60 dias",
+          vencidos: "Produtos vencidos"
+        };
+        filterParts.push(`Validade: ${labels[validadeFilter] || "Todos"}`);
+      }
+      if (filterText && filterText.trim()) {
+        filterParts.push(`Busca: "${filterText.trim()}"`);
+      }
+      const filterInfo = filterParts.length
+        ? `Filtro aplicado: ${escapeHtml(filterParts.join(" | "))}`
+        : "Filtro aplicado: Nenhum (todos os itens carregados)";
+
+      const headingTitle = cfg.printTitle || `SISCAL — Relatório (${cfg.title})`;
+      const docTitle = cfg.printDocTitle || `Relatório — SISCAL`;
+
+      const ths = visibleCols.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+      const trs = filteredRows.length
+        ? filteredRows.map((r) => {
+            const tds = visibleCols.map((c) => {
+              const raw = r[c];
+              const displayVal = isDateColumn(c, schemaFields) ? formatDateBR(raw) : (raw ?? "");
+              return `<td>${escapeHtml(displayVal)}</td>`;
+            }).join("");
+            return `<tr>${tds}</tr>`;
+          }).join("")
+        : `<tr><td colspan="${visibleCols.length}" style="text-align:center;color:#666;">Nenhum registro encontrado para o filtro atual.</td></tr>`;
+
+      const printHtml = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(docTitle)}</title>
+  <style>
+    @page { size: landscape; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { color: #111; background: #fff; font-size: 10px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #991b1b; padding-bottom: 8px; margin-bottom: 10px; }
+    .header h1 { font-size: 15px; color: #991b1b; }
+    .meta { font-size: 9.5px; color: #333; margin-top: 3px; }
+    .right-meta { text-align: right; font-size: 9.5px; color: #444; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 5px 6px; text-align: left; word-break: break-word; }
+    th { background: #f3f4f6; color: #111; font-weight: bold; font-size: 9px; }
+    tr:nth-child(even) td { background: #fafafa; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>${escapeHtml(headingTitle)}</h1>
+      <div class="meta">${filterInfo}</div>
+    </div>
+    <div class="right-meta">
+      <div><strong>Emitido em:</strong> ${escapeHtml(nowStr)}</div>
+      <div><strong>Exibidos:</strong> ${filteredRows.length} de ${allRows.length}</div>
+    </div>
+  </div>
+  <table>
+    <thead><tr>${ths}</tr></thead>
+    <tbody>${trs}</tbody>
+  </table>
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.print();
+      }, 150);
+    };
+  <\/script>
+</body>
+</html>`;
+
+      const win = window.open("", "_blank", "width=1100,height=750");
+      if (!win) {
+        notify("Permita pop-ups para gerar o PDF do relatório.", "err");
+        return;
+      }
+      win.document.open();
+      win.document.write(printHtml);
+      win.document.close();
     }
 
     function showApp() {
@@ -522,6 +939,79 @@
       });
     });
 
+    /* Modal de Busca de Produto por Nome */
+    const pickerModal = document.getElementById("productPickerModal");
+    const pickerSearchInput = document.getElementById("pickerSearchInput");
+    const pickerTbody = document.getElementById("pickerTbody");
+    let activePickerCallback = null;
+    let pickerProductsCache = [];
+
+    function renderPickerRows(queryText) {
+      const q = normalizeText(queryText).trim();
+      const matches = q
+        ? pickerProductsCache.filter((p) =>
+            normalizeText(p.DESCRICAO_PRODUTO).includes(q) ||
+            normalizeText(p.CODIGO_DE_BARRAS).includes(q)
+          )
+        : pickerProductsCache;
+
+      if (!matches.length) {
+        pickerTbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">Nenhum produto encontrado.</td></tr>`;
+        return;
+      }
+
+      pickerTbody.innerHTML = matches.map((p, idx) => `
+        <tr class="picker-row" data-picker-idx="${idx}">
+          <td>${escapeHtml(p.CODIGO_DE_BARRAS ?? "")}</td>
+          <td>${escapeHtml(String(p.DESCRICAO_PRODUTO ?? "").toUpperCase())}</td>
+          <td>${escapeHtml(p.ESTOQUE_ATUAL ?? 0)}</td>
+        </tr>
+      `).join("");
+
+      pickerTbody.querySelectorAll("tr[data-picker-idx]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const item = matches[Number(tr.dataset.pickerIdx)];
+          if (item && typeof activePickerCallback === "function") {
+            activePickerCallback(item);
+          }
+          closePickerModal();
+        });
+      });
+    }
+
+    async function openProductPickerModal(loadProductsFn, onSelectFn) {
+      activePickerCallback = onSelectFn;
+      pickerSearchInput.value = "";
+      pickerTbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">Carregando produtos...</td></tr>`;
+      pickerModal.classList.add("open");
+      pickerModal.setAttribute("aria-hidden", "false");
+
+      try {
+        pickerProductsCache = await loadProductsFn();
+        renderPickerRows("");
+      } catch (err) {
+        pickerTbody.innerHTML = `<tr><td colspan="3" style="color:var(--danger);">${escapeHtml(err.message)}</td></tr>`;
+      }
+
+      setTimeout(() => pickerSearchInput.focus(), 50);
+    }
+
+    function closePickerModal() {
+      pickerModal.classList.remove("open");
+      pickerModal.setAttribute("aria-hidden", "true");
+      activePickerCallback = null;
+    }
+
+    pickerSearchInput.addEventListener("input", () => {
+      renderPickerRows(pickerSearchInput.value);
+    });
+
+    document.getElementById("btnClosePickerModal").addEventListener("click", closePickerModal);
+    pickerModal.addEventListener("click", (e) => {
+      if (e.target === pickerModal) closePickerModal();
+    });
+
+    /* Modal de Edição */
     const editModal = document.getElementById("editModal");
     const editForm = document.getElementById("editForm");
     const editFormGrid = document.getElementById("editFormGrid");
@@ -557,7 +1047,7 @@
           }
           const opts = [
             `<option value="" disabled ${!valStr ? "selected" : ""}>Selecione...</option>`,
-            ...optsList.map((opt) => `<option value="${opt}" ${valStr === opt ? "selected" : ""}>${opt}</option>`)
+            ...optsList.map((opt) => `<option value="${escapeHtml(opt)}" ${valStr === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`)
           ].join("");
           return `
             <div class="field ${spanClass}">
@@ -567,9 +1057,28 @@
           `;
         }
 
-        return `
-          <div class="field ${spanClass}">
-            <label for="${inputId}">${f.label}${f.required ? " *" : ""}</label>
+        const inputControlHtml = f.withPickerBtn
+          ? `
+            <div class="input-with-btn">
+              <input
+                id="${inputId}"
+                name="${f.name}"
+                type="${f.type}"
+                value="${valStr.replace(/"/g, "&quot;")}"
+                ${f.digitsOnly ? 'inputmode="numeric" pattern="[0-9]*"' : ""}
+                ${typeof f.min === "number" ? `min="${f.min}"` : ""}
+                ${f.readonly ? "readonly" : ""}
+                ${isRequiredAttr}
+              />
+              <button type="button" id="btnOpenProductPicker" class="btn-lupa" title="Buscar produto por nome" aria-label="Buscar produto por nome">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </div>
+          `
+          : `
             <input
               id="${inputId}"
               name="${f.name}"
@@ -580,6 +1089,12 @@
               ${f.readonly ? "readonly" : ""}
               ${isRequiredAttr}
             />
+          `;
+
+        return `
+          <div class="field ${spanClass}">
+            <label for="${inputId}">${f.label}${f.required ? " *" : ""}</label>
+            ${inputControlHtml}
           </div>
         `;
       }).join("");
@@ -593,6 +1108,9 @@
       if (tab === "produtos") {
         const codeLabel = rowData.CODIGO_DE_BARRAS ? ` — Cód. ${rowData.CODIGO_DE_BARRAS}` : "";
         editModalTitle.textContent = `Editar Produto${codeLabel}`;
+      } else if (tab === "usuarios") {
+        const userLabel = rowData.NOME_DE_GUERRA || rowData.NOME_COMPLETO || rowData.RG || "";
+        editModalTitle.textContent = userLabel ? `Editar Usuário — ${userLabel}` : "Editar Usuário";
       } else {
         const regLabel = rowData.REGISTRO ? ` — Registro ${rowData.REGISTRO}` : "";
         editModalTitle.textContent = `Editar Material${regLabel}`;
@@ -631,6 +1149,7 @@
       try {
         const payload = {};
         for (const f of fieldsToRender) {
+          if (f.excludeFromPayload) continue;
           const el = document.getElementById(`ef_${f.name}`);
           let val = el ? el.value : "";
           if (f.uppercase && typeof val === "string") val = val.toUpperCase();
@@ -642,24 +1161,15 @@
           payload[f.name] = val === "" ? null : (f.type === "number" ? Number(val) : val);
         }
 
-        const endpoint = `/api/${tab}/${encodeURIComponent(rowId)}`;
-        try {
-          await api(endpoint, {
-            method: "PUT",
-            body: JSON.stringify(payload)
-          });
-        } catch (putErr) {
-          if (/405|Method Not Allowed/i.test(putErr.message)) {
-            await api(endpoint, {
-              method: "PATCH",
-              body: JSON.stringify(payload)
-            });
-          } else {
-            throw putErr;
-          }
-        }
+        await updateRecordById(tab, rowId, payload);
 
-        notify(tab === "produtos" ? "Produto atualizado com sucesso!" : "Material atualizado com sucesso!");
+        if (tab === "produtos") {
+          notify("Produto atualizado com sucesso!");
+        } else if (tab === "usuarios") {
+          notify("Usuário atualizado com sucesso!");
+        } else {
+          notify("Material atualizado com sucesso!");
+        }
         closeEditModal();
         renderTab(tab);
       } catch (err) {
@@ -667,24 +1177,120 @@
       }
     });
 
+    function renderNonAdminPasswordScreen(main) {
+      main.innerHTML = `
+        <div class="section-box pwd-card">
+          <div class="section-head">
+            <h2>Alteração de Senha</h2>
+          </div>
+          <p class="pwd-question">Deseja alterar sua senha?</p>
+          <form id="selfPasswordForm">
+            <div class="pwd-grid">
+              <div class="field">
+                <label for="novaSenhaInput">Nova Senha *</label>
+                <input id="novaSenhaInput" type="password" placeholder="Digite a nova senha" required />
+              </div>
+              <div class="field">
+                <label for="confirmaNovaSenhaInput">Confirma Senha *</label>
+                <input id="confirmaNovaSenhaInput" type="password" placeholder="Confirme a nova senha" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-success">Salvar</button>
+              <button type="button" id="btnCancelSelfPassword" class="btn btn-ghost">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      const novaEl = document.getElementById("novaSenhaInput");
+      const confEl = document.getElementById("confirmaNovaSenhaInput");
+
+      document.getElementById("btnCancelSelfPassword")?.addEventListener("click", () => {
+        novaEl.value = "";
+        confEl.value = "";
+        state.tab = "dashboard";
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === "dashboard");
+        });
+        renderTab("dashboard");
+      });
+
+      document.getElementById("selfPasswordForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const novaSenha = novaEl.value;
+        const confirmaSenha = confEl.value;
+
+        if (novaSenha !== confirmaSenha) {
+          notify("As Senhas não conferem", "err");
+          return;
+        }
+
+        try {
+          const allUsers = await fetchAllTabRows("usuarios", "ID_USER");
+          const currentUserRecord = allUsers.find((u) =>
+            (state.user?.ID_USER !== undefined && String(u.ID_USER) === String(state.user.ID_USER)) ||
+            (state.user?.RG !== undefined && String(u.RG) === String(state.user.RG))
+          );
+
+          if (!currentUserRecord || !currentUserRecord.ID_USER) {
+            throw new Error("Não foi possível localizar o seu registro de usuário.");
+          }
+
+          const payload = {
+            ...currentUserRecord,
+            SENHA_USUARIO: novaSenha
+          };
+          delete payload.ID_USER;
+
+          await updateRecordById("usuarios", currentUserRecord.ID_USER, payload);
+          notify("Senha alterada com sucesso!");
+          novaEl.value = "";
+          confEl.value = "";
+        } catch (err) {
+          notify(err.message, "err");
+        }
+      });
+    }
+
+    async function syncValidadeFromEntrada(payload) {
+      const validadePayload = {
+        NOTA_FISCAL: payload.NOTA_FISCAL ?? null,
+        DATA_ENT: payload.DATA_ENT ?? null,
+        CODIGO_DE_BARRAS: payload.CODIGO_DE_BARRAS ?? null,
+        DESCRICAO: payload.DESCRICAO ?? null,
+        VALIDADE: payload.VALIDADE ?? null
+      };
+
+      await api("/api/validade", {
+        method: "POST",
+        body: JSON.stringify(validadePayload)
+      });
+    }
+
     async function renderTab(tab) {
       const main = document.getElementById("contentArea");
       main.innerHTML = `<div class="section-box">Carregando...</div>`;
 
       try {
+        if (tab === "usuarios" && !isAdminUser()) {
+          renderNonAdminPasswordScreen(main);
+          return;
+        }
+
         if (tab === "dashboard") {
           const [prod, ent, sai, caut] = await Promise.all([
-            api("/api/produtos?limit=500"),
-            api("/api/entradas?limit=500"),
-            api("/api/saidas?limit=500"),
-            api("/api/cautelas?limit=500")
+            fetchAllTabRows("produtos", "ID_CPROD"),
+            fetchAllTabRows("entradas", "ID_ENT"),
+            fetchAllTabRows("saidas", "ID_SAIDA"),
+            fetchAllTabRows("cautelas", "ID_CAUT")
           ]);
           main.innerHTML = `
             <div class="cards">
-              <div class="stat-card"><div class="label">Produtos Cadastrados</div><div class="value">${prod.data.length}</div></div>
-              <div class="stat-card"><div class="label">Entradas Registradas</div><div class="value">${ent.data.length}</div></div>
-              <div class="stat-card"><div class="label">Saídas Registradas</div><div class="value">${sai.data.length}</div></div>
-              <div class="stat-card"><div class="label">Cautelas</div><div class="value">${caut.data.length}</div></div>
+              <div class="stat-card"><div class="label">Produtos Cadastrados</div><div class="value">${prod.length}</div></div>
+              <div class="stat-card"><div class="label">Entradas Registradas</div><div class="value">${ent.length}</div></div>
+              <div class="stat-card"><div class="label">Saídas Registradas</div><div class="value">${sai.length}</div></div>
+              <div class="stat-card"><div class="label">Cautelas</div><div class="value">${caut.length}</div></div>
             </div>
             <div class="section-box">
               <h2>Status do Sistema</h2>
@@ -695,24 +1301,56 @@
         }
 
         const cfg = SCHEMAS[tab];
-        const listRes = await api(`/api/${tab}?limit=500`);
-        let rows = listRes.data || [];
-        let rowsById = new Map(rows.map((r) => [String(r[cfg.pk]), r]));
+        const hasDynamicFornecedores = cfg.fields.some((f) => f.dynamicOptionsSource === "fornecedores");
 
-        const inputsHtml = buildFieldsHtml(cfg.fields, "f_", null, false);
+        const [rows, fornecedoresList] = await Promise.all([
+          fetchAllTabRows(tab, cfg.pk),
+          hasDynamicFornecedores ? loadFornecedoresSorted() : Promise.resolve([])
+        ]);
+
+        let currentFilteredRows = [...rows];
+        let rowsById = new Map(rows.map((r) => [String(r[cfg.pk]), r]));
+        let activeValidadeFilter = "todos";
+
+        const renderedFields = cfg.fields.map((f) => {
+          const nextField = { ...f };
+          if (f.name === "CODIGO_DE_BARRAS" && cfg.productPickerBtn) {
+            nextField.withPickerBtn = true;
+          }
+          if (f.dynamicOptionsSource === "fornecedores") {
+            nextField.options = fornecedoresList;
+          }
+          return nextField;
+        });
+        const inputsHtml = cfg.readOnlyList ? "" : buildFieldsHtml(renderedFields, "f_", null, false);
 
         const hiddenSet = new Set(cfg.hiddenCols || []);
+        const narrowSet = new Set(cfg.narrowCols || []);
         const maskedSet = new Set(cfg.maskedCols || []);
         const searchableCols = (rows.length ? Object.keys(rows[0]) : [cfg.pk, ...cfg.fields.map((f) => f.name)])
           .filter((c) => !maskedSet.has(c));
         const rawCols = rows.length ? Object.keys(rows[0]) : [cfg.pk, ...cfg.fields.map((f) => f.name)];
         const cols = rawCols.filter((c) => !hiddenSet.has(c));
-        const thHtml = cols.map((c) => `<th>${c}</th>`).join("") + `<th>Ações</th>`;
+
+        function getColClass(col) {
+          const classes = [];
+          if (narrowSet.has(col)) classes.push("col-hidden-width");
+          if (cfg.expandCol === col) classes.push(`col-expand-${tab}`);
+          return classes.join(" ");
+        }
+
+        const thHtml = cols.map((c) => {
+          const cls = getColClass(c);
+          return `<th${cls ? ` class="${cls}"` : ""}>${c}</th>`;
+        }).join("") + `<th>Ações</th>`;
 
         function formatCellValue(col, val) {
           if (maskedSet.has(col)) {
             const str = String(val ?? "");
             return str ? "*".repeat(str.length) : "";
+          }
+          if (isDateColumn(col, cfg.fields)) {
+            return formatDateBR(val);
           }
           return val ?? "";
         }
@@ -724,7 +1362,10 @@
           const rowClass = cfg.rowEditable ? "clickable-row" : "";
           return filteredRows.map((r) => {
             const rowId = r[cfg.pk];
-            const tds = cols.map((c) => `<td>${formatCellValue(c, r[c])}</td>`).join("");
+            const tds = cols.map((c) => {
+              const cls = getColClass(c);
+              return `<td${cls ? ` class="${cls}"` : ""}>${formatCellValue(c, r[c])}</td>`;
+            }).join("");
             return `<tr class="${rowClass}" data-row-id="${String(rowId)}">${tds}<td><button type="button" class="btn btn-danger" onclick="deleteRow(event, '${tab}', '${rowId}')">Excluir</button></td></tr>`;
           }).join("");
         }
@@ -755,35 +1396,74 @@
                 </tbody>
               </table>
             </div>
+            <div class="cart-footer-actions">
+              <button type="button" id="btnSaveAll" class="btn btn-success">Salvar Registro</button>
+            </div>
           </div>
         ` : "";
 
         const formButtonsHtml = cfg.cartMode
           ? `
             <div class="form-actions">
-              <button type="button" id="btnAddCart" class="btn btn-ghost">Incluir</button>
-              <button type="submit" id="btnSaveAll" class="btn btn-success">Salvar Registro</button>
+              <button type="button" id="btnAddCart" class="btn btn-include">Incluir</button>
             </div>
           `
           : `<button type="submit" class="btn btn-success">Salvar Registro</button>`;
 
+        const formSectionHtml = cfg.readOnlyList
+          ? ""
+          : `
+            <div class="section-box">
+              <div class="section-head"><h2>${cfg.title}</h2></div>
+              <form id="crudForm">
+                <div class="form-grid">${inputsHtml}</div>
+                ${formButtonsHtml}
+                ${cartHtml}
+              </form>
+            </div>
+          `;
+
+        const validadeRadiosHtml = cfg.validadeRadioFilter
+          ? `
+            <div class="radio-filter-bar" role="radiogroup" aria-label="Filtro de validade">
+              <label class="radio-option">
+                <input type="radio" name="validadeFilter" value="todos" checked />
+                <span>Todos</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="validadeFilter" value="30" />
+                <span>A vencer em 30 dias</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="validadeFilter" value="60" />
+                <span>A vencer em 60 dias</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="validadeFilter" value="vencidos" />
+                <span>Produtos vencidos</span>
+              </label>
+            </div>
+          `
+          : "";
+
+        const listHeaderTitle = cfg.readOnlyList ? `${cfg.title} — Registros (${rows.length})` : `Registros (${rows.length})`;
+
+        const printBtnHtml = cfg.printable
+          ? `<button type="button" id="btnPrintPdf" class="btn btn-ghost">Imprimir</button>`
+          : "";
+
         main.innerHTML = `
-          <div class="section-box">
-            <div class="section-head"><h2>${cfg.title}</h2></div>
-            <form id="crudForm">
-              <div class="form-grid">${inputsHtml}</div>
-              ${formButtonsHtml}
-              ${cartHtml}
-            </form>
-          </div>
+          ${formSectionHtml}
           <div class="section-box">
             <div class="section-head">
-              <h2 id="listCountTitle">Registros (${rows.length})</h2>
+              <h2 id="listCountTitle">${listHeaderTitle}</h2>
               <div class="list-actions">
                 <input id="searchInput" type="search" class="search-input" placeholder="Buscar na lista (ex.: critério 1; critério 2)..." />
                 <button type="button" class="btn btn-ghost" onclick="renderTab('${tab}')">Atualizar</button>
+                ${printBtnHtml}
               </div>
             </div>
+            ${validadeRadiosHtml}
             <div class="table-wrap">
               <table>
                 <thead><tr>${thHtml}</tr></thead>
@@ -796,6 +1476,25 @@
         const searchInput = document.getElementById("searchInput");
         const countTitle = document.getElementById("listCountTitle");
         const tbody = document.getElementById("recordsTbody");
+
+        function formatCountLabel(filteredLen, totalLen, isFiltered) {
+          const base = cfg.readOnlyList ? `${cfg.title} — ` : "";
+          return isFiltered
+            ? `${base}Registros (${filteredLen} de ${totalLen})`
+            : `${base}Registros (${totalLen})`;
+        }
+
+        document.getElementById("btnPrintPdf")?.addEventListener("click", () => {
+          printListPdf({
+            cfg,
+            filteredRows: currentFilteredRows,
+            allRows: rows,
+            filterText: searchInput.value,
+            cols,
+            schemaFields: cfg.fields,
+            validadeFilter: activeValidadeFilter
+          });
+        });
 
         function bindRowEditListeners() {
           if (!cfg.rowEditable) return;
@@ -811,26 +1510,48 @@
 
         bindRowEditListeners();
 
-        searchInput.addEventListener("input", () => {
+        function matchesCriterion(row, crit) {
+          return searchableCols.some((c) => {
+            const rawVal = row[c];
+            const formattedVal = isDateColumn(c, cfg.fields) ? formatDateBR(rawVal) : rawVal;
+            return normalizeText(rawVal).includes(crit) || normalizeText(formattedVal).includes(crit);
+          });
+        }
+
+        function applyListFilters() {
           const criteria = searchInput.value
             .split(";")
             .map((part) => normalizeText(part).trim())
             .filter(Boolean);
 
-          const filtered = !criteria.length
-            ? rows
-            : rows.filter((r) =>
-                criteria.every((crit) =>
-                  searchableCols.some((c) => normalizeText(r[c]).includes(crit))
-                )
-              );
+          const hasRadioFilter = cfg.validadeRadioFilter && activeValidadeFilter !== "todos";
 
+          const filtered = rows.filter((r) => {
+            if (cfg.validadeRadioFilter && !matchesValidadeFilter(r, activeValidadeFilter)) {
+              return false;
+            }
+            if (criteria.length && !criteria.every((crit) => matchesCriterion(r, crit))) {
+              return false;
+            }
+            return true;
+          });
+
+          currentFilteredRows = filtered;
           tbody.innerHTML = buildRowsHtml(filtered);
           bindRowEditListeners();
-          countTitle.textContent = criteria.length
-            ? `Registros (${filtered.length} de ${rows.length})`
-            : `Registros (${rows.length})`;
-        });
+          countTitle.textContent = formatCountLabel(filtered.length, rows.length, Boolean(criteria.length || hasRadioFilter));
+        }
+
+        searchInput.addEventListener("input", applyListFilters);
+
+        if (cfg.validadeRadioFilter) {
+          document.querySelectorAll('input[name="validadeFilter"]').forEach((radio) => {
+            radio.addEventListener("change", () => {
+              activeValidadeFilter = radio.value;
+              applyListFilters();
+            });
+          });
+        }
 
         cfg.fields.forEach((f) => {
           const el = document.getElementById(`f_${f.name}`);
@@ -853,8 +1574,7 @@
         let cachedProducts = null;
         async function loadProductsOnce() {
           if (!cachedProducts) {
-            const prodRes = await api("/api/produtos?limit=500");
-            cachedProducts = prodRes.data || [];
+            cachedProducts = await fetchAllTabRows("produtos", "ID_CPROD");
           }
           return cachedProducts;
         }
@@ -862,6 +1582,23 @@
         async function findProductByBarcode(code) {
           const products = await loadProductsOnce();
           return products.find((p) => String(p.CODIGO_DE_BARRAS || "").trim() === code) || null;
+        }
+
+        let currentProductDurabilidade = ""; // "PERECIVEL" | "NAO_PERECIVEL" | ""
+
+        function updateValidadeRequirementUI(durNorm) {
+          if (!cfg.durabilidadeRule) return;
+          const valInput = document.getElementById("f_VALIDADE");
+          const valLabel = document.querySelector('label[for="f_VALIDADE"]');
+          if (!valInput || !valLabel) return;
+
+          if (durNorm === "PERECIVEL") {
+            valInput.required = true;
+            valLabel.textContent = "Validade *";
+          } else {
+            valInput.required = false;
+            valLabel.textContent = "Validade";
+          }
         }
 
         if (cfg.lookupProductByBarcode) {
@@ -877,13 +1614,37 @@
               const found = await findProductByBarcode(code);
               if (found) {
                 descEl.value = String(found.DESCRICAO_PRODUTO || "").toUpperCase();
+                currentProductDurabilidade = normalizeDurabilidade(found.DURABILIDADE);
+                updateValidadeRequirementUI(currentProductDurabilidade);
               } else {
                 descEl.value = "Produto não cadastrado";
+                currentProductDurabilidade = "";
+                updateValidadeRequirementUI("");
                 notify("Produto não cadastrado", "err");
               }
             } catch (err) {
               notify(err.message, "err");
             }
+          });
+        }
+
+        if (cfg.productPickerBtn) {
+          document.getElementById("btnOpenProductPicker")?.addEventListener("click", () => {
+            openProductPickerModal(loadProductsOnce, (selectedProduct) => {
+              const barcodeEl = document.getElementById("f_CODIGO_DE_BARRAS");
+              const descEl = document.getElementById("f_DESCRICAO");
+              const qtdEl = document.getElementById("f_QUANTIDADE");
+
+              if (barcodeEl) {
+                barcodeEl.value = String(selectedProduct.CODIGO_DE_BARRAS ?? "").replace(/\D+/g, "").trim();
+              }
+              if (descEl) {
+                descEl.value = String(selectedProduct.DESCRICAO_PRODUTO ?? "").toUpperCase();
+              }
+              if (qtdEl) {
+                qtdEl.focus();
+              }
+            });
           });
         }
 
@@ -894,9 +1655,9 @@
 
           let currentRows = rows;
           try {
-            const latestRes = await api(`/api/${tab}?limit=500`);
-            if (Array.isArray(latestRes.data)) {
-              currentRows = latestRes.data;
+            const latestRows = await fetchAllTabRows(tab, cfg.pk);
+            if (Array.isArray(latestRows) && latestRows.length) {
+              currentRows = latestRows;
               rows = currentRows;
               rowsById = new Map(rows.map((r) => [String(r[cfg.pk]), r]));
             }
@@ -935,9 +1696,9 @@
 
           let currentRows = rows;
           try {
-            const latestRes = await api(`/api/${tab}?limit=500`);
-            if (Array.isArray(latestRes.data)) {
-              currentRows = latestRes.data;
+            const latestRows = await fetchAllTabRows(tab, cfg.pk);
+            if (Array.isArray(latestRows) && latestRows.length) {
+              currentRows = latestRows;
               rows = currentRows;
               rowsById = new Map(rows.map((r) => [String(r[cfg.pk]), r]));
             }
@@ -977,6 +1738,7 @@
             if (f.required && (val === "" || val === null || val === undefined)) {
               throw new Error(`Preencha o campo obrigatório: ${f.label}`);
             }
+            if (f.excludeFromPayload) continue;
             if (val !== "") {
               payload[f.name] = f.type === "number" ? Number(val) : val;
             }
@@ -988,6 +1750,26 @@
           const cartItems = [];
           const cartTbody = document.getElementById("cartTbody");
           const cartTitle = document.getElementById("cartTitle");
+          const crudFormEl = document.getElementById("crudForm");
+
+          function validateRequiredFormFields() {
+            if (!crudFormEl) return true;
+            for (const f of cfg.fields) {
+              if (!f.required) continue;
+              const el = document.getElementById(`f_${f.name}`);
+              if (!el) continue;
+              const val = String(el.value ?? "").trim();
+              if (!val) {
+                el.focus();
+                if (typeof el.reportValidity === "function") {
+                  el.reportValidity();
+                }
+                notify(`Preencha o campo obrigatório: ${f.label}`, "err");
+                return false;
+              }
+            }
+            return true;
+          }
 
           function renderCart() {
             cartTitle.textContent = `Itens da Saída (${cartItems.length})`;
@@ -997,7 +1779,7 @@
             }
             cartTbody.innerHTML = cartItems.map((item, idx) => `
               <tr>
-                <td>${item.DATA_SAIDA}</td>
+                <td>${formatDateBR(item.DATA_SAIDA)}</td>
                 <td>${item.CODIGO_DE_BARRAS}</td>
                 <td>${item.DESCRICAO}</td>
                 <td>${item.QUANTIDADE}</td>
@@ -1024,6 +1806,8 @@
           });
 
           document.getElementById("btnAddCart")?.addEventListener("click", async () => {
+            if (!validateRequiredFormFields()) return;
+
             try {
               const payload = collectFormPayload();
               const descVal = String(payload.DESCRICAO || "").trim();
@@ -1069,10 +1853,13 @@
             }
           });
 
-          document.getElementById("crudForm").addEventListener("submit", async (e) => {
+          crudFormEl?.addEventListener("submit", (e) => {
             e.preventDefault();
-            if (!cartItems.length) {
-              notify("O carrinho está vazio. Inclua pelo menos um item antes de salvar.", "err");
+          });
+
+          document.getElementById("btnSaveAll")?.addEventListener("click", async () => {
+            if (cartItems.length === 0) {
+              notify("A lista de itens da saída está vazia.", "err");
               return;
             }
             try {
@@ -1088,10 +1875,19 @@
               notify(err.message, "err");
             }
           });
-        } else {
+        } else if (!cfg.readOnlyList) {
           document.getElementById("crudForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             try {
+              if (tab === "usuarios") {
+                const senhaVal = document.getElementById("f_SENHA_USUARIO")?.value ?? "";
+                const confirmaVal = document.getElementById("f_CONFIRMAR_SENHA")?.value ?? "";
+                if (senhaVal !== confirmaVal) {
+                  notify("As Senhas não conferem", "err");
+                  return;
+                }
+              }
+
               const payload = collectFormPayload();
               if (cfg.lookupProductByBarcode) {
                 const descVal = String(payload.DESCRICAO || "").trim();
@@ -1100,6 +1896,20 @@
                   return;
                 }
               }
+
+              let durNorm = currentProductDurabilidade;
+              if (cfg.durabilidadeRule && payload.CODIGO_DE_BARRAS) {
+                const prod = await findProductByBarcode(String(payload.CODIGO_DE_BARRAS));
+                if (prod) {
+                  durNorm = normalizeDurabilidade(prod.DURABILIDADE);
+                  currentProductDurabilidade = durNorm;
+                  updateValidadeRequirementUI(durNorm);
+                }
+                if (durNorm === "PERECIVEL" && !payload.VALIDADE) {
+                  throw new Error("Preencha o campo obrigatório: Validade (produto PERECÍVEL)");
+                }
+              }
+
               if (cfg.uniqueRegistro && payload.REGISTRO !== undefined && payload.REGISTRO !== "") {
                 const exists = await isRegistroAlreadyRegistered(payload.REGISTRO);
                 if (exists) {
@@ -1118,6 +1928,9 @@
                 method: "POST",
                 body: JSON.stringify(payload)
               });
+              if (cfg.durabilidadeRule && durNorm === "PERECIVEL") {
+                await syncValidadeFromEntrada(payload);
+              }
               notify("Registro salvo com sucesso!");
               renderTab(tab);
             } catch (err) {
