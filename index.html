@@ -24,8 +24,9 @@
     /* Login */
     .login-wrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
     .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
-    .login-card h1 { font-size: 1.4rem; margin-bottom: 6px; color: #fca5a5; }
-    .login-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .login-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .login-logo { height: 48px; width: auto; max-width: 64px; object-fit: contain; display: block; flex-shrink: 0; }
+    .login-card h1 { font-size: 1.45rem; margin: 0; color: #ffffff; }
 
     /* Layout principal */
     .app { display: none; min-height: 100vh; }
@@ -41,10 +42,31 @@
     .tab-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
 
     main { padding: 20px; max-width: 1360px; margin: 0 auto; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .stat-card .label { color: var(--muted); font-size: 0.8rem; }
-    .stat-card .value { font-size: 1.6rem; font-weight: 700; margin-top: 6px; color: #fecaca; }
+    .stat-card .label { color: var(--muted); font-size: 0.82rem; }
+    .stat-card .value { font-size: 1.75rem; font-weight: 700; margin-top: 6px; color: #fecaca; }
+    .stat-card.warn .value { color: #fbbf24; }
+    .stat-card.danger .value { color: #f87171; }
+
+    /* Gráficos do Resumo */
+    .dashboard-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 960px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .chart-head h2 { font-size: 1.02rem; color: #fecaca; }
+    .chart-sub { font-size: 0.78rem; color: var(--muted); }
+    .chart-body { width: 100%; overflow-x: auto; }
+    .pie-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; }
+    .pie-legend { flex: 1; min-width: 220px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px; }
+    .legend-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+    .legend-name { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .legend-val { color: #fecaca; font-weight: 600; white-space: nowrap; font-size: 0.78rem; }
 
     .section-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
     .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -86,6 +108,7 @@
     .field.span-4 { grid-column: span 4; }
     .field.span-5 { grid-column: span 5; }
     .field.span-6 { grid-column: span 6; }
+    .field.span-8 { grid-column: span 8; }
 
     .input-with-btn { display: flex; align-items: stretch; gap: 6px; }
     .input-with-btn input { flex: 1; min-width: 0; }
@@ -111,15 +134,16 @@
     @media (max-width: 1120px) {
       .form-grid { grid-template-columns: repeat(4, minmax(120px, 1fr)); }
       .field.span-1 { grid-column: span 1; }
-      .field.span-2, .field.span-3, .field.span-4, .field.span-5, .field.span-6 { grid-column: span 2; }
+      .field.span-2, .field.span-3, .field.span-5, .field.span-6 { grid-column: span 2; }
+      .field.span-4, .field.span-8 { grid-column: span 4; }
     }
     @media (max-width: 720px) {
       .form-grid { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
-      .field, .field.span-1, .field.span-2, .field.span-3, .field.span-4, .field.span-5, .field.span-6 { grid-column: span 2; }
+      .field, .field.span-1, .field.span-2, .field.span-3, .field.span-4, .field.span-5, .field.span-6, .field.span-8 { grid-column: span 2; }
     }
     @media (max-width: 560px) {
       .form-grid { grid-template-columns: 1fr; }
-      .field, .field.span-1, .field.span-2, .field.span-3, .field.span-4, .field.span-5, .field.span-6 { grid-column: span 1; }
+      .field, .field.span-1, .field.span-2, .field.span-3, .field.span-4, .field.span-5, .field.span-6, .field.span-8 { grid-column: span 1; }
       .search-input { width: 100%; min-width: 0; }
     }
 
@@ -194,6 +218,10 @@
       min-width: 320px;
       white-space: normal;
     }
+    th.col-expand-cautelas, td.col-expand-cautelas {
+      min-width: 320px;
+      white-space: normal;
+    }
 
     /* Tela de alteração de senha para não-ADMIN */
     .pwd-card { max-width: 520px; margin: 12px auto; }
@@ -221,8 +249,10 @@
   <!-- TELA DE LOGIN -->
   <div id="loginScreen" class="login-wrap">
     <form id="loginForm" class="login-card">
-      <h1>SISCAL Web</h1>
-      <p>Gestão de Almoxarifado — Cloudflare D1</p>
+      <div class="login-header">
+        <img src="imagens/CBMGO_Logo.png" alt="Logo CBMGO" class="login-logo" />
+        <h1>SISCAL Web</h1>
+      </div>
 
       <div class="field" style="margin-bottom:12px;">
         <label for="loginRg">RG</label>
@@ -358,12 +388,65 @@
     const TIPO_UNIT_OPTIONS = ["UNIDADE", "PACOTE", "CAIXA", "LITRO", "PAR", "GALÃO", "KIT"];
     const DURABILIDADE_OPTIONS = ["PERECÍVEL", "NÃO PERECÍVEL"];
 
+    const PIE_COLORS = [
+      "#dc2626", "#f59e0b", "#10b981", "#3b82f6", "#a855f7",
+      "#ec4899", "#14b8a6", "#f97316", "#84cc16", "#06b6d4",
+      "#eab308", "#6366f1", "#f43f5e", "#22c55e", "#8b5cf6"
+    ];
+
     const state = {
       apiUrl: DEFAULT_API_URL,
       token: localStorage.getItem("siscal_token") || "",
       user: JSON.parse(localStorage.getItem("siscal_user") || "null"),
-      tab: "dashboard"
+      tab: "dashboard",
+      dashboardCache: null
     };
+
+    function invalidateDashboardCache() {
+      state.dashboardCache = null;
+    }
+
+    function formatCpfCnpjMask(val) {
+      const digits = String(val ?? "").replace(/\D+/g, "");
+      if (digits.length <= 11) {
+        if (digits.length <= 3) return digits;
+        if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+        if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+        return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9, 11)}`;
+      }
+      const cnpj = digits.slice(0, 14);
+      if (cnpj.length <= 2) return cnpj;
+      if (cnpj.length <= 5) return `${cnpj.slice(0, 2)}.${cnpj.slice(2)}`;
+      if (cnpj.length <= 8) return `${cnpj.slice(0, 2)}.${cnpj.slice(2, 5)}.${cnpj.slice(5)}`;
+      if (cnpj.length <= 12) return `${cnpj.slice(0, 2)}.${cnpj.slice(2, 5)}.${cnpj.slice(5, 8)}/${cnpj.slice(8)}`;
+      return `${cnpj.slice(0, 2)}.${cnpj.slice(2, 5)}.${cnpj.slice(5, 8)}/${cnpj.slice(8, 12)}-${cnpj.slice(12, 14)}`;
+    }
+
+    function formatPhoneMask(val) {
+      const digits = String(val ?? "").replace(/\D+/g, "").slice(0, 11);
+      if (!digits.length) return "";
+      if (digits.length <= 2) return `(${digits}`;
+      const ddd = digits.slice(0, 2);
+      const rest = digits.slice(2);
+      if (digits.length <= 10) {
+        if (rest.length <= 4) return `(${ddd}) ${rest}`;
+        return `(${ddd}) ${rest.slice(0, 4)}-${rest.slice(4)}`;
+      }
+      return `(${ddd}) ${rest.slice(0, 5)}-${rest.slice(5)}`;
+    }
+
+    function computeStatusEstoque(estoqueAtual, estoqueMinimo) {
+      const atual = Number(estoqueAtual ?? 0);
+      const minimo = Number(estoqueMinimo ?? 0);
+
+      if (!Number.isFinite(atual) || atual <= 0) {
+        return "ZERADO";
+      }
+      if (Number.isFinite(minimo) && atual < minimo) {
+        return "BAIXO";
+      }
+      return "NORMAL";
+    }
 
     function isAdminUser() {
       return String(state.user?.TIPO_USUARIO || "").trim().toUpperCase() === "ADMIN";
@@ -375,6 +458,16 @@
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
+    }
+
+    function toDateInputValue(val) {
+      if (val === null || val === undefined || val === "") return "";
+      const str = String(val).trim();
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      const brMatch = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (brMatch) return `${brMatch[3]}-${brMatch[2]}-${brMatch[1]}`;
+      return str;
     }
 
     function formatDateBR(val) {
@@ -585,15 +678,38 @@
       cautelas: {
         title: "Cautelas (CAUTELAS)",
         pk: "ID_CAUT",
+        narrowCols: ["ID_CAUT"],
+        expandCol: "ESPEC_MAT",
+        rowEditable: true,
+        patrimonioCautelaRule: true,
+        defaults: {
+          STATUS_CAUT: "ATIVA"
+        },
         fields: [
-          { name: "DATA_CAUT", label: "Data Cautela", type: "date", span: 2 },
-          { name: "NUM_REG", label: "Nº Registro", type: "text", span: 2 },
-          { name: "NOME_CAUT", label: "Nome Cautelado", type: "text", span: 2 },
-          { name: "UNID_CAUT", label: "Unidade", type: "text", span: 2 },
-          { name: "MATERIAL_CAUT", label: "Material", type: "text", span: 2 },
-          { name: "QUANT_CAUT", label: "Quantidade", type: "number", span: 2 },
-          { name: "STATUS_CAUT", label: "Status", type: "text", span: 2 },
-          { name: "DEVOLUCAO", label: "Devolução", type: "date", span: 2 }
+          { name: "NUM_REG", label: "Nº Registro", type: "number", required: true, span: 1 },
+          { name: "DATA_CAUT", label: "Data Cautela", type: "date", required: true, span: 1, defaultValue: () => getTodayISO() },
+          { name: "ESPEC_MAT", label: "Especificação Material", type: "text", readonly: true, uppercase: true, span: 4 },
+          {
+            name: "TIPO_CAUT", label: "Tipo Cautela", type: "select", span: 2,
+            options: ["INSTITUCIONAL", "PESSOAL"]
+          },
+          { name: "NUM_SEI", label: "Nº SEI", type: "text", uppercase: true, span: 2 },
+          { name: "RECEBIDO_POR", label: "Recebido Por", type: "text", required: true, uppercase: true, span: 3 },
+          { name: "OBM_REC", label: "OBM Recebedora", type: "text", uppercase: true, span: 3 }
+        ],
+        editFields: [
+          { name: "NUM_REG", label: "Nº Registro", type: "number", required: true, readonly: true, span: 1 },
+          { name: "DATA_CAUT", label: "Data Cautela", type: "date", required: true, span: 1 },
+          { name: "ESPEC_MAT", label: "Especificação Material", type: "text", readonly: true, uppercase: true, span: 4 },
+          {
+            name: "TIPO_CAUT", label: "Tipo Cautela", type: "select", span: 2,
+            options: ["INSTITUCIONAL", "PESSOAL"]
+          },
+          { name: "NUM_SEI", label: "Nº SEI", type: "text", uppercase: true, span: 2 },
+          { name: "RECEBIDO_POR", label: "Recebido Por", type: "text", required: true, uppercase: true, span: 2 },
+          { name: "OBM_REC", label: "OBM Recebedora", type: "text", uppercase: true, span: 2 },
+          { name: "STATUS_CAUT", label: "Status Cautela", type: "text", readonly: true, uppercase: true, span: 1 },
+          { name: "DEVOLUCAO", label: "Devolução", type: "date", span: 1, defaultValueIfEmpty: () => getTodayISO() }
         ]
       },
       validade: {
@@ -641,12 +757,10 @@
         narrowCols: ["ID_FORNEC"],
         expandCol: "OBSERVACOES",
         fields: [
-          { name: "RAZAO_SOCIAL", label: "Razão Social", type: "text", required: true, span: 2 },
-          { name: "CNPJ_CPF", label: "CNPJ / CPF", type: "text", span: 2 },
-          { name: "TELEFONE", label: "Telefone", type: "text", span: 2 },
-          { name: "EMAIL", label: "E-mail", type: "text", span: 2 },
-          { name: "ENDERECO", label: "Endereço", type: "text", span: 2 },
-          { name: "OBSERVACOES", label: "Observações", type: "text", span: 2 }
+          { name: "RAZAO_SOCIAL", label: "Razão Social", type: "text", required: true, uppercase: true, span: 4 },
+          { name: "CNPJ", label: "CNPJ / CPF", type: "text", mask: "cpfcnpj", span: 2 },
+          { name: "CONTATO", label: "Telefone", type: "text", mask: "phone", span: 2 },
+          { name: "OBSERVACOES", label: "Observações", type: "text", uppercase: true, span: 8 }
         ]
       },
       usuarios: {
@@ -687,6 +801,14 @@
         .toLowerCase();
     }
 
+    function normalizeUpperNoAccent(v) {
+      return String(v ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .trim();
+    }
+
     function normalizeDurabilidade(val) {
       const norm = normalizeText(val).trim();
       if (norm === "perecivel") return "PERECIVEL";
@@ -722,6 +844,13 @@
       return data;
     }
 
+    async function createRecordWithFallback(tab, payload) {
+      return await api(`/api/${tab}`, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+    }
+
     async function updateRecordById(tab, rowId, payload) {
       const endpoint = `/api/${tab}/${encodeURIComponent(rowId)}`;
       try {
@@ -737,6 +866,34 @@
           });
         }
         throw putErr;
+      }
+    }
+
+    async function syncProdutoStatusEstoque(codigoBarras) {
+      const code = String(codigoBarras ?? "").replace(/\D+/g, "").trim();
+      if (!code) return;
+
+      const products = await fetchAllTabRows("produtos", "ID_CPROD");
+      const prod = products.find((p) => String(p.CODIGO_DE_BARRAS || "").trim() === code);
+      if (!prod || !prod.ID_CPROD) return;
+
+      const estoqueAtual = Number(prod.ESTOQUE_ATUAL ?? 0);
+      const estoqueMinimo = Number(prod.ESTOQUE_MINIMO ?? 0);
+      const novoStatus = computeStatusEstoque(estoqueAtual, estoqueMinimo);
+
+      if (String(prod.STATUS_ESTOQUE || "").trim().toUpperCase() === novoStatus) return;
+
+      const updatePayload = {
+        ...prod,
+        ESTOQUE_ATUAL: estoqueAtual,
+        STATUS_ESTOQUE: novoStatus
+      };
+      delete updatePayload.ID_CPROD;
+
+      try {
+        await updateRecordById("produtos", prod.ID_CPROD, updatePayload);
+      } catch (_) {
+        // Caso o Worker já mantenha STATUS_ESTOQUE sincronizado, não bloqueia o fluxo
       }
     }
 
@@ -778,6 +935,16 @@
       return all;
     }
 
+    async function fetchMatPermanentesCount() {
+      try {
+        const rows = await fetchAllTabRows("patrimonio", "ID_PATR");
+        return rows.length;
+      } catch (_) {
+        const rowsAlt = await fetchAllTabRows("permanente", "ID_PATR");
+        return rowsAlt.length;
+      }
+    }
+
     async function loadFornecedoresSorted() {
       const fornecedoresRows = await fetchAllTabRows("fornecedores", "ID_FORNEC");
       const uniqueNames = Array.from(
@@ -796,6 +963,169 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function buildMonthlySaidasBarSvg(saidasRows) {
+      const monthNames = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+      const totalsByYm = new Map();
+
+      for (const s of saidasRows) {
+        const dt = parseDateToLocalMidnight(s.DATA_SAIDA);
+        if (!dt) continue;
+        const ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        const qtd = Number(s.QUANTIDADE ?? 0);
+        if (!Number.isFinite(qtd) || qtd <= 0) continue;
+        totalsByYm.set(ym, (totalsByYm.get(ym) || 0) + qtd);
+      }
+
+      if (!totalsByYm.size) {
+        return `<p style="color:var(--muted);padding:24px 0;text-align:center;">Sem saídas registradas para exibir no gráfico mensal.</p>`;
+      }
+
+      const sortedKeys = Array.from(totalsByYm.keys()).sort();
+      const recentKeys = sortedKeys.slice(-12);
+      const dataPoints = recentKeys.map((ym) => {
+        const [y, m] = ym.split("-");
+        const mIdx = Number(m) - 1;
+        return {
+          label: `${monthNames[mIdx]}/${y.slice(2)}`,
+          value: totalsByYm.get(ym) || 0
+        };
+      });
+
+      const maxVal = Math.max(...dataPoints.map((d) => d.value), 1);
+      const svgW = Math.max(520, dataPoints.length * 54 + 68);
+      const svgH = 265;
+      const padL = 46;
+      const padR = 18;
+      const padT = 26;
+      const padB = 42;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+      const step = plotW / dataPoints.length;
+      const barW = Math.min(34, Math.max(16, step * 0.56));
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+        const y = padT + plotH - ratio * plotH;
+        const tickVal = Math.round(maxVal * ratio);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="#3b181c" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#b89ea2" font-size="10">${tickVal}</text>
+        `;
+      }).join("");
+
+      const bars = dataPoints.map((d, i) => {
+        const h = (d.value / maxVal) * plotH;
+        const x = padL + i * step + (step - barW) / 2;
+        const y = padT + plotH - h;
+        const cx = x + barW / 2;
+        return `
+          <g>
+            <title>${escapeHtml(d.label)}: ${d.value} unidade(s)</title>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(h, 2).toFixed(1)}" rx="4" fill="#dc2626" />
+            <text x="${cx.toFixed(1)}" y="${Math.max(y - 6, 12).toFixed(1)}" text-anchor="middle" fill="#fecaca" font-size="10.5" font-weight="700">${d.value}</text>
+            <text x="${cx.toFixed(1)}" y="${svgH - 16}" text-anchor="middle" fill="#d6bfc3" font-size="10">${escapeHtml(d.label)}</text>
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:340px;max-height:270px;display:block;">
+          ${gridLines}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="#632930" />
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function buildGeneroSaidasPieHtml(saidasRows, produtosRows) {
+      const generoByBarcode = new Map();
+      for (const p of produtosRows) {
+        const code = String(p.CODIGO_DE_BARRAS ?? "").replace(/\D+/g, "").trim();
+        if (!code) continue;
+        const gen = String(p.GENERO ?? "").trim().toUpperCase() || "NÃO INFORMADO";
+        generoByBarcode.set(code, gen);
+      }
+
+      const totalsByGenero = new Map();
+      let grandTotal = 0;
+
+      for (const s of saidasRows) {
+        const qtd = Number(s.QUANTIDADE ?? 0);
+        if (!Number.isFinite(qtd) || qtd <= 0) continue;
+        const code = String(s.CODIGO_DE_BARRAS ?? "").replace(/\D+/g, "").trim();
+        const genero = generoByBarcode.get(code) || "OUTROS / SEM CADASTRO";
+        totalsByGenero.set(genero, (totalsByGenero.get(genero) || 0) + qtd);
+        grandTotal += qtd;
+      }
+
+      if (!grandTotal || !totalsByGenero.size) {
+        return `<p style="color:var(--muted);padding:24px 0;text-align:center;">Sem saídas registradas para exibir por gênero.</p>`;
+      }
+
+      const slices = Array.from(totalsByGenero.entries())
+        .map(([name, value]) => ({ name, value }))
+        .sort((a, b) => b.value - a.value);
+
+      const cx = 115;
+      const cy = 115;
+      const r = 96;
+      let startAngle = -Math.PI / 2;
+
+      const paths = slices.map((item, idx) => {
+        const color = PIE_COLORS[idx % PIE_COLORS.length];
+        const pct = (item.value / grandTotal) * 100;
+        const sliceAngle = (item.value / grandTotal) * Math.PI * 2;
+
+        if (slices.length === 1) {
+          return `
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}">
+              <title>${escapeHtml(item.name)}: ${item.value} (${pct.toFixed(1)}%)</title>
+            </circle>
+          `;
+        }
+
+        const endAngle = startAngle + sliceAngle;
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+        const largeArc = sliceAngle > Math.PI ? 1 : 0;
+        startAngle = endAngle;
+
+        return `
+          <path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+                fill="${color}" stroke="#241214" stroke-width="1.5">
+            <title>${escapeHtml(item.name)}: ${item.value} (${pct.toFixed(1)}%)</title>
+          </path>
+        `;
+      }).join("");
+
+      const legendHtml = slices.map((item, idx) => {
+        const color = PIE_COLORS[idx % PIE_COLORS.length];
+        const pct = ((item.value / grandTotal) * 100).toFixed(1);
+        return `
+          <div class="legend-item">
+            <div class="legend-left">
+              <span class="legend-dot" style="background:${color};"></span>
+              <span class="legend-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+            </div>
+            <span class="legend-val">${item.value} (${pct}%)</span>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="pie-layout">
+          <svg viewBox="0 0 230 230" width="220" height="220" style="flex-shrink:0;">
+            ${paths}
+            <circle cx="${cx}" cy="${cy}" r="36" fill="#241214" />
+            <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">${grandTotal}</text>
+            <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="#b89ea2" font-size="9">ITENS</text>
+          </svg>
+          <div class="pie-legend">${legendHtml}</div>
+        </div>
+      `;
     }
 
     function printListPdf({ cfg, filteredRows, allRows, filterText, cols, schemaFields, validadeFilter }) {
@@ -900,6 +1230,7 @@
     function logout() {
       state.token = "";
       state.user = null;
+      state.dashboardCache = null;
       localStorage.removeItem("siscal_token");
       localStorage.removeItem("siscal_user");
       document.getElementById("appScreen").style.display = "none";
@@ -921,6 +1252,7 @@
         });
         state.token = data.token;
         state.user = data.usuario;
+        state.dashboardCache = null;
         localStorage.setItem("siscal_token", state.token);
         localStorage.setItem("siscal_user", JSON.stringify(state.user));
         notify(`Bem-vindo, ${data.usuario.NOME_DE_GUERRA}!`);
@@ -1033,10 +1365,22 @@
     function buildFieldsHtml(fieldsList, prefix, rowData, isEditMode) {
       return fieldsList.map((f) => {
         const spanClass = f.span ? `span-${f.span}` : "";
-        const rawVal = rowData
-          ? (rowData[f.name] ?? "")
-          : (typeof f.defaultValue === "function" ? f.defaultValue() : (f.defaultValue ?? ""));
-        const valStr = String(rawVal ?? "");
+        let rawVal;
+        if (rowData) {
+          const existingVal = rowData[f.name];
+          if ((existingVal === null || existingVal === undefined || existingVal === "") && typeof f.defaultValueIfEmpty === "function") {
+            rawVal = f.defaultValueIfEmpty();
+          } else {
+            rawVal = existingVal ?? "";
+          }
+        } else {
+          rawVal = typeof f.defaultValue === "function" ? f.defaultValue() : (f.defaultValue ?? "");
+        }
+        let valStr = f.type === "date"
+          ? toDateInputValue(rawVal)
+          : String(rawVal ?? "");
+        if (f.mask === "cpfcnpj") valStr = formatCpfCnpjMask(valStr);
+        if (f.mask === "phone") valStr = formatPhoneMask(valStr);
         const inputId = `${prefix}${f.name}`;
         const isRequiredAttr = f.required ? "required" : "";
 
@@ -1066,6 +1410,7 @@
                 type="${f.type}"
                 value="${valStr.replace(/"/g, "&quot;")}"
                 ${f.digitsOnly ? 'inputmode="numeric" pattern="[0-9]*"' : ""}
+                ${f.mask ? 'inputmode="numeric"' : ""}
                 ${typeof f.min === "number" ? `min="${f.min}"` : ""}
                 ${f.readonly ? "readonly" : ""}
                 ${isRequiredAttr}
@@ -1085,6 +1430,7 @@
               type="${f.type}"
               value="${valStr.replace(/"/g, "&quot;")}"
               ${f.digitsOnly ? 'inputmode="numeric" pattern="[0-9]*"' : ""}
+              ${f.mask ? 'inputmode="numeric"' : ""}
               ${typeof f.min === "number" ? `min="${f.min}"` : ""}
               ${f.readonly ? "readonly" : ""}
               ${isRequiredAttr}
@@ -1108,6 +1454,9 @@
       if (tab === "produtos") {
         const codeLabel = rowData.CODIGO_DE_BARRAS ? ` — Cód. ${rowData.CODIGO_DE_BARRAS}` : "";
         editModalTitle.textContent = `Editar Produto${codeLabel}`;
+      } else if (tab === "cautelas") {
+        const regLabel = rowData.NUM_REG ? ` — Registro ${rowData.NUM_REG}` : "";
+        editModalTitle.textContent = `Cautela / Devolução${regLabel}`;
       } else if (tab === "usuarios") {
         const userLabel = rowData.NOME_DE_GUERRA || rowData.NOME_COMPLETO || rowData.RG || "";
         editModalTitle.textContent = userLabel ? `Editar Usuário — ${userLabel}` : "Editar Usuário";
@@ -1121,6 +1470,16 @@
       fieldsToRender.forEach((f) => {
         const el = document.getElementById(`ef_${f.name}`);
         if (!el) return;
+        if (f.mask === "cpfcnpj") {
+          el.addEventListener("input", () => {
+            el.value = formatCpfCnpjMask(el.value);
+          });
+        }
+        if (f.mask === "phone") {
+          el.addEventListener("input", () => {
+            el.value = formatPhoneMask(el.value);
+          });
+        }
         if (f.digitsOnly) {
           el.addEventListener("input", () => {
             el.value = el.value.replace(/\D+/g, "");
@@ -1132,6 +1491,14 @@
             const end = el.selectionEnd;
             el.value = el.value.toUpperCase();
             el.setSelectionRange(start, end);
+          });
+        }
+        if (tab === "cautelas" && f.name === "DEVOLUCAO") {
+          const statusEl = document.getElementById("ef_STATUS_CAUT");
+          el.addEventListener("change", () => {
+            if (statusEl && String(el.value || "").trim()) {
+              statusEl.value = "DEVOLVIDA";
+            }
           });
         }
       });
@@ -1147,11 +1514,15 @@
       const rowId = rowData[cfg.pk];
 
       try {
-        const payload = {};
+        const payload = { ...rowData };
+        delete payload[cfg.pk];
+
         for (const f of fieldsToRender) {
           if (f.excludeFromPayload) continue;
           const el = document.getElementById(`ef_${f.name}`);
           let val = el ? el.value : "";
+          if (f.mask === "cpfcnpj" && typeof val === "string") val = formatCpfCnpjMask(val);
+          if (f.mask === "phone" && typeof val === "string") val = formatPhoneMask(val);
           if (f.uppercase && typeof val === "string") val = val.toUpperCase();
           if (f.digitsOnly && typeof val === "string") val = val.replace(/\D+/g, "");
 
@@ -1161,10 +1532,39 @@
           payload[f.name] = val === "" ? null : (f.type === "number" ? Number(val) : val);
         }
 
+        if (tab === "produtos") {
+          const estoqueAtual = Number(rowData.ESTOQUE_ATUAL ?? 0);
+          const estoqueMinimo = Number(payload.ESTOQUE_MINIMO ?? rowData.ESTOQUE_MINIMO ?? 0);
+          payload.STATUS_ESTOQUE = computeStatusEstoque(estoqueAtual, estoqueMinimo);
+        }
+
+        let patrimonioParaLiberar = null;
+        if (tab === "cautelas" && payload.DEVOLUCAO) {
+          payload.STATUS_CAUT = "DEVOLVIDA";
+          const numReg = Number(payload.NUM_REG ?? rowData.NUM_REG);
+          if (Number.isFinite(numReg) && numReg > 0) {
+            const patRows = await fetchAllTabRows("patrimonio", "ID_PATR");
+            patrimonioParaLiberar = patRows.find((p) => Number(p.REGISTRO) === numReg) || null;
+          }
+        }
+
         await updateRecordById(tab, rowId, payload);
+
+        if (patrimonioParaLiberar && patrimonioParaLiberar.ID_PATR) {
+          const patPayload = {
+            ...patrimonioParaLiberar,
+            SITUACAO: "DISPONÍVEL"
+          };
+          delete patPayload.ID_PATR;
+          await updateRecordById("patrimonio", patrimonioParaLiberar.ID_PATR, patPayload);
+        }
+
+        invalidateDashboardCache();
 
         if (tab === "produtos") {
           notify("Produto atualizado com sucesso!");
+        } else if (tab === "cautelas") {
+          notify(payload.DEVOLUCAO ? "Devolução registrada e material disponibilizado!" : "Cautela atualizada com sucesso!");
         } else if (tab === "usuarios") {
           notify("Usuário atualizado com sucesso!");
         } else {
@@ -1268,7 +1668,86 @@
       });
     }
 
-    async function renderTab(tab) {
+    async function renderDashboard(main, forceRefresh = false) {
+      if (forceRefresh) {
+        invalidateDashboardCache();
+      }
+
+      let dashData = state.dashboardCache;
+      if (!dashData) {
+        const [prod, valRows, permCount, sai] = await Promise.all([
+          fetchAllTabRows("produtos", "ID_CPROD"),
+          fetchAllTabRows("validade", "ID_CVENC"),
+          fetchMatPermanentesCount(),
+          fetchAllTabRows("saidas", "ID_SAIDA")
+        ]);
+        dashData = { prod, valRows, permCount, sai };
+        state.dashboardCache = dashData;
+      }
+
+      const { prod, valRows, permCount, sai } = dashData;
+
+      const totalProdutos = prod.length;
+      const estoqueBaixoCount = prod.filter((p) => {
+        const status = String(p.STATUS_ESTOQUE || "").trim().toUpperCase();
+        if (status === "BAIXO") return true;
+        if (!status) {
+          return computeStatusEstoque(p.ESTOQUE_ATUAL, p.ESTOQUE_MINIMO) === "BAIXO";
+        }
+        return false;
+      }).length;
+
+      const vencidosCount = valRows.filter((v) => matchesValidadeFilter(v, "vencidos")).length;
+
+      const barChartHtml = buildMonthlySaidasBarSvg(sai);
+      const pieChartHtml = buildGeneroSaidasPieHtml(sai, prod);
+
+      main.innerHTML = `
+        <div class="dashboard-toolbar">
+          <button type="button" id="btnRefreshDashboard" class="btn btn-ghost" style="padding:6px 12px;font-size:0.82rem;">Atualizar Resumo</button>
+        </div>
+        <div class="cards">
+          <div class="stat-card">
+            <div class="label">Produtos Cadastrados</div>
+            <div class="value">${totalProdutos}</div>
+          </div>
+          <div class="stat-card warn">
+            <div class="label">Produtos com Estoque Baixo</div>
+            <div class="value">${estoqueBaixoCount}</div>
+          </div>
+          <div class="stat-card danger">
+            <div class="label">Produtos Vencidos</div>
+            <div class="value">${vencidosCount}</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Mat. Permanentes Cadastrados</div>
+            <div class="value">${permCount}</div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2>Saída de Produtos por Mês</h2>
+              <span class="chart-sub">Quantidade total saída por mês</span>
+            </div>
+            <div class="chart-body">${barChartHtml}</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2>Saída de Produtos por Gênero</h2>
+              <span class="chart-sub">Distribuição da quantidade saída</span>
+            </div>
+            <div class="chart-body">${pieChartHtml}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnRefreshDashboard")?.addEventListener("click", () => {
+        renderTab("dashboard", true);
+      });
+    }
+
+    async function renderTab(tab, forceRefresh = false) {
       const main = document.getElementById("contentArea");
       main.innerHTML = `<div class="section-box">Carregando...</div>`;
 
@@ -1279,24 +1758,7 @@
         }
 
         if (tab === "dashboard") {
-          const [prod, ent, sai, caut] = await Promise.all([
-            fetchAllTabRows("produtos", "ID_CPROD"),
-            fetchAllTabRows("entradas", "ID_ENT"),
-            fetchAllTabRows("saidas", "ID_SAIDA"),
-            fetchAllTabRows("cautelas", "ID_CAUT")
-          ]);
-          main.innerHTML = `
-            <div class="cards">
-              <div class="stat-card"><div class="label">Produtos Cadastrados</div><div class="value">${prod.length}</div></div>
-              <div class="stat-card"><div class="label">Entradas Registradas</div><div class="value">${ent.length}</div></div>
-              <div class="stat-card"><div class="label">Saídas Registradas</div><div class="value">${sai.length}</div></div>
-              <div class="stat-card"><div class="label">Cautelas</div><div class="value">${caut.length}</div></div>
-            </div>
-            <div class="section-box">
-              <h2>Status do Sistema</h2>
-              <p style="color:var(--muted);margin-top:8px;">Conectado ao banco <strong>siscaldb</strong> via Cloudflare Worker.</p>
-            </div>
-          `;
+          await renderDashboard(main, forceRefresh);
           return;
         }
 
@@ -1556,6 +2018,16 @@
         cfg.fields.forEach((f) => {
           const el = document.getElementById(`f_${f.name}`);
           if (!el) return;
+          if (f.mask === "cpfcnpj") {
+            el.addEventListener("input", () => {
+              el.value = formatCpfCnpjMask(el.value);
+            });
+          }
+          if (f.mask === "phone") {
+            el.addEventListener("input", () => {
+              el.value = formatPhoneMask(el.value);
+            });
+          }
           if (f.digitsOnly) {
             el.addEventListener("input", () => {
               el.value = el.value.replace(/\D+/g, "");
@@ -1582,6 +2054,69 @@
         async function findProductByBarcode(code) {
           const products = await loadProductsOnce();
           return products.find((p) => String(p.CODIGO_DE_BARRAS || "").trim() === code) || null;
+        }
+
+        let cachedPatrimonio = null;
+        async function loadPatrimonioOnce(forceRefresh = false) {
+          if (!cachedPatrimonio || forceRefresh) {
+            cachedPatrimonio = await fetchAllTabRows("patrimonio", "ID_PATR");
+          }
+          return cachedPatrimonio;
+        }
+
+        async function findPatrimonioByRegistro(numReg, forceRefresh = false) {
+          const num = Number(numReg);
+          if (!Number.isFinite(num) || num <= 0) return null;
+          const items = await loadPatrimonioOnce(forceRefresh);
+          return items.find((p) => Number(p.REGISTRO) === num) || null;
+        }
+
+        if (cfg.patrimonioCautelaRule) {
+          const numRegEl = document.getElementById("f_NUM_REG");
+          const especMatEl = document.getElementById("f_ESPEC_MAT");
+
+          async function lookupPatrimonioForCautela(showAlertIfUnavailable = true) {
+            const raw = String(numRegEl?.value ?? "").trim();
+            if (!raw) {
+              if (especMatEl) especMatEl.value = "";
+              return null;
+            }
+            const num = Number(raw);
+            if (!Number.isFinite(num) || num <= 0) {
+              if (especMatEl) especMatEl.value = "";
+              return null;
+            }
+
+            try {
+              const found = await findPatrimonioByRegistro(num, true);
+              if (!found) {
+                if (especMatEl) especMatEl.value = "";
+                notify("Registro não encontrado no patrimônio.", "err");
+                return null;
+              }
+
+              if (especMatEl) {
+                especMatEl.value = String(found.ESPECIFICACAO_MATERIAL ?? "").toUpperCase();
+              }
+
+              const situacaoNorm = normalizeUpperNoAccent(found.SITUACAO);
+              if (situacaoNorm !== "DISPONIVEL" && showAlertIfUnavailable) {
+                notify("Este material não está disponível para Cautela", "err");
+              }
+
+              return found;
+            } catch (err) {
+              notify(err.message, "err");
+              return null;
+            }
+          }
+
+          numRegEl?.addEventListener("blur", () => {
+            lookupPatrimonioForCautela(true);
+          });
+          numRegEl?.addEventListener("change", () => {
+            lookupPatrimonioForCautela(true);
+          });
         }
 
         let currentProductDurabilidade = ""; // "PERECIVEL" | "NAO_PERECIVEL" | ""
@@ -1732,6 +2267,8 @@
           for (const f of cfg.fields) {
             const el = document.getElementById(`f_${f.name}`);
             let val = el ? el.value : "";
+            if (f.mask === "cpfcnpj" && typeof val === "string") val = formatCpfCnpjMask(val);
+            if (f.mask === "phone" && typeof val === "string") val = formatPhoneMask(val);
             if (f.uppercase && typeof val === "string") val = val.toUpperCase();
             if (f.digitsOnly && typeof val === "string") val = val.replace(/\D+/g, "");
 
@@ -1863,12 +2400,18 @@
               return;
             }
             try {
+              const codesToSync = new Set();
               for (const item of cartItems) {
                 await api(`/api/${tab}`, {
                   method: "POST",
                   body: JSON.stringify(item)
                 });
+                codesToSync.add(String(item.CODIGO_DE_BARRAS || "").trim());
               }
+              for (const code of codesToSync) {
+                await syncProdutoStatusEstoque(code);
+              }
+              invalidateDashboardCache();
               notify(`${cartItems.length} saída(s) salva(s) com sucesso!`);
               renderTab(tab);
             } catch (err) {
@@ -1889,6 +2432,28 @@
               }
 
               const payload = collectFormPayload();
+
+              let patrimonioItem = null;
+              if (cfg.patrimonioCautelaRule) {
+                patrimonioItem = await findPatrimonioByRegistro(payload.NUM_REG, true);
+                if (!patrimonioItem || !patrimonioItem.ID_PATR) {
+                  notify("Registro não encontrado no patrimônio.", "err");
+                  return;
+                }
+
+                const especBanco = String(patrimonioItem.ESPECIFICACAO_MATERIAL ?? "").toUpperCase();
+                const especInputEl = document.getElementById("f_ESPEC_MAT");
+                if (especInputEl) especInputEl.value = especBanco;
+                payload.ESPEC_MAT = especBanco;
+                payload.STATUS_CAUT = "ATIVA";
+
+                const situacaoNorm = normalizeUpperNoAccent(patrimonioItem.SITUACAO);
+                if (situacaoNorm !== "DISPONIVEL") {
+                  notify("Este material não está disponível para Cautela", "err");
+                  return;
+                }
+              }
+
               if (cfg.lookupProductByBarcode) {
                 const descVal = String(payload.DESCRICAO || "").trim();
                 if (!descVal || descVal === "Produto não cadastrado") {
@@ -1924,13 +2489,22 @@
                   return;
                 }
               }
-              await api(`/api/${tab}`, {
-                method: "POST",
-                body: JSON.stringify(payload)
-              });
+              await createRecordWithFallback(tab, payload);
+              if (cfg.patrimonioCautelaRule && patrimonioItem?.ID_PATR) {
+                const patPayload = {
+                  ...patrimonioItem,
+                  SITUACAO: "CAUTELADO"
+                };
+                delete patPayload.ID_PATR;
+                await updateRecordById("patrimonio", patrimonioItem.ID_PATR, patPayload);
+              }
+              if (tab === "entradas") {
+                await syncProdutoStatusEstoque(payload.CODIGO_DE_BARRAS);
+              }
               if (cfg.durabilidadeRule && durNorm === "PERECIVEL") {
                 await syncValidadeFromEntrada(payload);
               }
+              invalidateDashboardCache();
               notify("Registro salvo com sucesso!");
               renderTab(tab);
             } catch (err) {
@@ -1947,7 +2521,19 @@
       if (event) event.stopPropagation();
       if (!confirm("Deseja realmente excluir este registro?")) return;
       try {
+        const cfg = SCHEMAS[tab];
+        const allTabRows = (tab === "entradas" || tab === "saidas")
+          ? await fetchAllTabRows(tab, cfg?.pk)
+          : [];
+        const deletedRow = allTabRows.find((r) => String(r[cfg?.pk]) === String(id));
+
         await api(`/api/${tab}/${encodeURIComponent(id)}`, { method: "DELETE" });
+
+        if ((tab === "entradas" || tab === "saidas") && deletedRow?.CODIGO_DE_BARRAS) {
+          await syncProdutoStatusEstoque(deletedRow.CODIGO_DE_BARRAS);
+        }
+
+        invalidateDashboardCache();
         notify("Registro excluído.");
         renderTab(tab);
       } catch (err) {
